@@ -3409,7 +3409,8 @@
           ]
         }
       ],
-      hasUnreadPhone: true
+      hasUnreadPhone: true,
+      flags: {}
     };
 
     let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -3754,6 +3755,171 @@
     };
 
     /* =========================================================================
+       5b. NỘI DUNG MỞ RỘNG: lịch tuần, biến cố, cảnh riêng, kết riêng
+       ========================================================================= */
+    (function expandStory() {
+      const N = STORY_NODES;
+      const STUDIO = "BIGHIT MUSIC PRACTICE STUDIO 01";
+      const C = (...ids) => ids.map((id, i) => ({ id, expr: "happy", active: i === 0 }));
+      const S = (id, speaker, chars, text, next, extra) => { N[id] = Object.assign({ speaker, chars: C(...chars), text, next }, extra); };
+      const Q = (id, speaker, chars, text, choices, extra) => { N[id] = Object.assign({ speaker, chars: C(...chars), text, choices }, extra); };
+      const ch = (label, effect, next, extra) => Object.assign({ label, effect, next }, extra);
+      const all = n => ({ seoyeon: n, yuna: n, minji: n, sohee: n });
+      const head = (week, chapter, place) => ({ week, chapter, location: STUDIO + " • " + place });
+
+      /* Chuyển mọi đường đi tới `target` sang chuỗi cảnh mới */
+      function insertBefore(target, start, build) {
+        const refs = [];
+        Object.values(N).forEach(n => {
+          if (n.next === target) refs.push(n);
+          (n.choices || []).forEach(c => { if (c.next === target) refs.push(c); });
+        });
+        build();
+        refs.forEach(r => { r.next = start; });
+      }
+
+      /* Lịch hoạt động trong tuần */
+      function activity(id, week, chapter, intro, lines, next) {
+        Q(id, "narrator", ["hayoon"], intro, [
+          ch("🎵 Luyện thanh trong phòng thu", { vocal: 4, stamina: -8 }, id + "_v"),
+          ch("💃 Tập đội hình cùng cả nhóm", { vocal: 1, stamina: -9, affinity: all(3) }, id + "_d"),
+          ch("📸 Quay vlog hậu trường", { popularity: 6, stamina: -4 }, id + "_p"),
+          ch("🛌 Nghỉ ngơi, chăm sóc cổ họng", { stamina: 22 }, id + "_r")
+        ], head(week, chapter, "Lịch tuần"));
+        S(id + "_v", "narrator", ["hayoon"], lines[0], next);
+        S(id + "_d", lines[1][0], [lines[1][0], "hayoon"], lines[1][1], next);
+        S(id + "_p", lines[2][0], [lines[2][0], "hayoon"], lines[2][1], next);
+        S(id + "_r", "narrator", ["hayoon"], lines[3], next);
+      }
+
+      /* Cảnh riêng: chỉ mở khi độ hảo cảm đủ cao */
+      function gate(id, member, min, scene, skip) {
+        N[id] = { gate: { member, min, yes: scene, no: skip } };
+      }
+
+      /* ---------- TUẦN 3 ---------- */
+      insertBefore("w4_1", "a3", () => {
+        activity("a3", "WEEK 3 • FIRST TEST", "Trước Bài Kiểm Tra Live", "Bài kiểm tra live không nhạc đệm đã sát nút. Hôm nay bạn dành thời gian cho việc gì?", [
+          "Bạn hát đi hát lại câu mở đầu cho đến khi nốt cao không còn run. Bác kỹ thuật viên phòng thu giơ ngón cái qua ô kính.",
+          ["seoyeon", "Đếm lại từ đầu nào! Ha-yoon, em giữ nhịp tốt rồi đấy. Min-ji với So-hee nhìn theo vai chị Ha-yoon để căn vị trí nhé."],
+          ["sohee", "Chị Ha-yoon ơi, chị nói gì đó vào máy đi ạ! Em muốn sau này fan thấy tụi mình đã tập vui thế nào."],
+          "Bạn uống nước ấm, đi ngủ sớm và không mở điện thoại đọc bình luận. Sáng hôm sau cổ họng nhẹ hẳn."
+        ], "g_yuna");
+        gate("g_yuna", "yuna", 58, "p_yuna1", "w3_test");
+        S("p_yuna1", "yuna", ["yuna", "hayoon"], "Ha-yoon, ở lại với tớ một chút được không? Tớ nhảy thì không sợ, nhưng cứ cầm mic hát một mình là tay lạnh toát.", "p_yuna2",
+          { location: STUDIO + " • Sau giờ tập", msg: { thread: "dm_yuna", sender: "Yu-na", text: "Cảm ơn cậu đã nghe tớ than nhé. Chuyện đó tớ chưa kể với ai đâu.", reply: "Lúc nào run thì cứ gọi tớ, tụi mình tập cùng!", answer: "Hứa rồi đấy nhé! 🤝" } });
+        Q("p_yuna2", "hayoon", ["hayoon", "yuna"], "Yu-na nhìn bạn, chờ một câu trả lời.", [
+          ch("“Vậy mỗi tối tớ hát bè cho cậu, đến khi cậu quen thì thôi.”", { affinity: { yuna: 12 }, stamina: -6 }, "p_yuna3", { flag: "bond_yuna" }),
+          ch("“Cậu cứ tập thêm là hết run thôi.”", { affinity: { yuna: 2 } }, "w3_test")
+        ]);
+        S("p_yuna3", "yuna", ["yuna"], "Cậu đúng là... Được, đổi lại tớ kèm cậu vũ đạo. Từ giờ tụi mình là đội hai người cùng tuổi!", "w3_test");
+        S("w3_test", "jung", ["jung"], "Kết quả bài live đầu tiên: giọng của các em còn non, nhưng không ai bỏ cuộc giữa bài. Giữ lấy điều đó. Chặng tiếp theo sẽ khó hơn.", "w4_1", head("WEEK 3 • FIRST TEST", "Bài Kiểm Tra Đầu Tiên", "Phòng đánh giá"));
+      });
+
+      /* ---------- TUẦN 5: mất giọng ---------- */
+      insertBefore("w4_4", "ev_voice1", () => {
+        S("ev_voice1", "narrator", ["hayoon"], "Sáng thứ Hai tuần 5, bạn mở miệng định chào cả nhóm thì chỉ phát ra tiếng khàn đặc. Ba ngày nữa là buổi thu bản demo chính thức.", "ev_voice2", head("WEEK 5 • VOICE CRISIS", "Giọng Hát Biến Mất", "Buổi Sáng"));
+        Q("ev_voice2", "hayoon", ["hayoon", "seoyeon"], "Chị Seo-yeon nhìn bạn đầy lo lắng. Bạn sẽ làm gì?", [
+          ch("Báo ngay với quản lý, đi khám và nghỉ hát theo lời bác sĩ", { stamina: 14, vocal: -2, affinity: { seoyeon: 6 } }, "ev_voice_ok"),
+          ch("Giấu mọi người và cố tập tiếp cho kịp buổi thu", { vocal: -6, stamina: -20 }, "ev_voice_bad")
+        ]);
+        S("ev_voice_ok", "seoyeon", ["seoyeon", "hayoon"], "Em làm đúng lắm. Giọng hát là chuyện đường dài, buổi thu lùi được còn cổ họng thì không thay được đâu.", "g_seo");
+        S("ev_voice_bad", "seoyeon", ["seoyeon", "hayoon"], "Ha-yoon, dừng lại! Chị nghe ra rồi. Lần sau có chuyện gì phải nói với chị, đừng chịu một mình như thế.", "g_seo");
+        gate("g_seo", "seoyeon", 62, "p_seo1", "a6");
+        S("p_seo1", "seoyeon", ["seoyeon", "hayoon"], "Chị mang trà mật ong cho em này. Nói em nghe, chị làm trưởng nhóm mà nhiều đêm cũng sợ mình không giữ nổi cả bốn đứa.", "p_seo2",
+          { location: STUDIO + " • Tối muộn", msg: { thread: "dm_seoyeon", sender: "Chị Seo-yeon", text: "Ngủ sớm đi em. Cảm ơn em đã không cười chị lúc nãy.", reply: "Chị cũng được phép mệt mà. Em ở đây.", answer: "Ừ. Chị nhớ rồi." } });
+        Q("p_seo2", "hayoon", ["hayoon", "seoyeon"], "Bạn viết lên sổ tay (vì chưa nói được nhiều):", [
+          ch("“Chị không cần gánh một mình. Chia cho em một nửa nhé.”", { affinity: { seoyeon: 12 } }, "p_seo3", { flag: "bond_seoyeon" }),
+          ch("“Chị giỏi mà, em tin chị lo được hết.”", { affinity: { seoyeon: 3 } }, "a6")
+        ]);
+        S("p_seo3", "seoyeon", ["seoyeon"], "...Con bé này. Được rồi, từ mai em phụ chị điểm danh và nhắc hai đứa út uống nước. Đừng có than đấy.", "a6");
+        activity("a6", "WEEK 6 • CONCEPT & SYNC", "Chạy Đua Trước Teaser", "Giọng đã ổn hơn và video đánh giá tuần 6 đang đến gần. Bạn ưu tiên gì?", [
+          "Bạn tập hơi thở bụng theo giáo án mới. Câu hát dài nhất cuối cùng cũng đi trọn trong một hơi.",
+          ["minji", "Chị Ha-yoon, đoạn chuyển đội hình chị bước sớm nửa nhịp ạ. Em đếm cho chị, mình làm lại nhé."],
+          ["yuna", "Vlog hôm nay: truy tìm xem ai ăn vụng bánh trong phòng tập! Ha-yoon, cậu là nghi phạm số một!"],
+          "Bạn xin nghỉ nửa buổi, giãn cơ và ngủ bù. Khi quay lại, các bước nhảy nhẹ hơn hẳn."
+        ], "w4_4");
+      });
+
+      /* ---------- TUẦN 8-9: chấn thương, tranh Center ---------- */
+      insertBefore("sched_2", "a8", () => {
+        activity("a8", "WEEK 8 • VIRAL STORM", "Giữa Tâm Bão", "Bình luận trên mạng vẫn chưa lắng. Bạn dồn sức vào đâu?", [
+          "Bạn tập hát khi vừa chạy tại chỗ, để bản live không còn ai bắt bẻ được.",
+          ["seoyeon", "Mặc kệ bên ngoài nói gì. Trong phòng này chỉ có năm chị em mình và bài hát thôi."],
+          ["sohee", "Em đọc được một bình luận khen giọng chị ấm lắm ạ! Em chụp lại cho chị rồi nè."],
+          "Cả buổi tối bạn tắt điện thoại, ngâm chân nước ấm và ngủ một mạch."
+        ], "ev_ankle1");
+        S("ev_ankle1", "narrator", ["sohee", "hayoon"], "Đang chạy vũ đạo, So-hee trượt chân và ngã vào bạn. Cổ chân bạn đau nhói.", "ev_ankle2", head("WEEK 8 • INJURY", "Cổ Chân Đau", "Buổi Chiều"));
+        Q("ev_ankle2", "hayoon", ["hayoon", "sohee"], "So-hee mặt tái đi, liên tục xin lỗi. Bạn phản ứng thế nào?", [
+          ch("Dừng lại chườm đá và dỗ em ấy rằng đó là tai nạn", { stamina: -4, affinity: { sohee: 10 } }, "ev_ankle_ok"),
+          ch("Nói không sao rồi cắn răng nhảy tiếp", { vocal: 2, stamina: -18, popularity: 3 }, "ev_ankle_bad")
+        ]);
+        S("ev_ankle_ok", "sohee", ["sohee", "hayoon"], "Dạ... em sẽ ngồi đếm nhịp cho chị đến khi chị đứng dậy được ạ. Lần sau em sẽ cẩn thận hơn.", "g_minji");
+        S("ev_ankle_bad", "yuna", ["yuna", "hayoon"], "Cậu đi khập khiễng thế kia mà bảo không sao à? Ngồi xuống ngay, tớ lấy đá!", "g_minji");
+        gate("g_minji", "minji", 62, "p_min1", "ev_center1");
+        S("p_min1", "minji", ["minji", "hayoon"], "(Ngồi xuống cạnh chị) Ai cũng bảo em là Center bẩm sinh ạ. Nhưng em sợ lỡ một ngày em làm không tốt thì mọi người sẽ thất vọng.", "p_min2",
+          { location: STUDIO + " • Hành lang", msg: { thread: "dm_minji", sender: "Em Min-ji", text: "Chị Ha-yoon, chuyện hôm nay chị giữ kín giúp em nha.", reply: "Chị giữ kín. Em không cần lúc nào cũng hoàn hảo đâu.", answer: "Dạ. Em ngủ được rồi ạ 🙂" } });
+        Q("p_min2", "hayoon", ["hayoon", "minji"], "Bạn trả lời em ấy:", [
+          ch("“Em vấp thì đã có bốn người đỡ. Center cũng là thành viên của nhóm mà.”", { affinity: { minji: 12 } }, "p_min3", { flag: "bond_minji" }),
+          ch("“Đã làm Center thì phải chịu được áp lực chứ em.”", { affinity: { minji: -4 }, vocal: 2 }, "ev_center1")
+        ]);
+        S("p_min3", "minji", ["minji"], "Em cảm ơn chị ạ. Vậy... lúc nào chị mệt, chị cũng phải để em đỡ chị đó.", "ev_center1");
+        S("ev_center1", "jung", ["jung"], "Tuần này tôi cân nhắc đổi Center cho đoạn điệp khúc. Ứng viên là Min-ji và Ha-yoon. Hai em có một ngày để chuẩn bị.", "ev_center2", head("WEEK 9 • CENTER", "Vị Trí Trung Tâm", "Phòng đánh giá"));
+        Q("ev_center2", "hayoon", ["hayoon", "minji"], "Không khí giữa hai chị em chùng xuống. Bạn chọn cách nào?", [
+          ch("Cạnh tranh hết sức và công bằng", { vocal: 5, popularity: 5, stamina: -12, affinity: { minji: -3 } }, "ev_center_fight"),
+          ch("Đề xuất chia đôi điệp khúc, mỗi người dẫn một nửa", { vocal: 2, affinity: { minji: 8, seoyeon: 4 } }, "ev_center_share"),
+          ch("Nhường Center cho Min-ji, nhận phần hát khó nhất", { vocal: 4, popularity: -3, affinity: { minji: 10 } }, "ev_center_give")
+        ]);
+        S("ev_center_fight", "minji", ["minji", "hayoon"], "Em sẽ không nương tay đâu ạ. Nhưng ai được chọn thì người kia vẫn phải cổ vũ thật to nhé chị.", "sched_2");
+        S("ev_center_share", "jung", ["jung"], "Hai giọng, hai màu, một điệp khúc. Ý này dùng được. Tập cho khớp rồi cho tôi xem.", "sched_2");
+        S("ev_center_give", "minji", ["minji", "hayoon"], "Chị chắc chứ ạ? Vậy em sẽ đứng ở giữa sao cho xứng với phần của chị.", "sched_2");
+      });
+
+      /* ---------- TUẦN 10-11: cãi nhau, làm hoà ---------- */
+      insertBefore("w12_1", "ev_fight1", () => {
+        S("ev_fight1", "yuna", ["yuna", "seoyeon"], "Chị lúc nào cũng bắt tập lại! Mười một giờ đêm rồi, So-hee đứng còn không vững kìa chị!", "ev_fight2", head("WEEK 10 • BREAKING POINT", "Rạn Nứt", "Đêm Muộn"));
+        S("ev_fight2", "seoyeon", ["seoyeon", "yuna"], "Chị không muốn thì ai muốn? Còn hai tuần thôi! Nếu trượt vì đoạn này, em chịu trách nhiệm được không?", "ev_fight3");
+        Q("ev_fight3", "hayoon", ["hayoon", "sohee"], "So-hee nắm tay áo bạn, mắt đỏ hoe. Bạn làm gì?", [
+          ch("Bảo cả nhóm ngồi xuống, ai cũng được nói hết điều đang nghĩ", { stamina: 4, affinity: all(6) }, "ev_fight_talk"),
+          ch("Đứng về phía chị Seo-yeon, tập tiếp cho xong", { vocal: 4, stamina: -12, affinity: { seoyeon: 5, yuna: -8 } }, "ev_fight_side"),
+          ch("Đưa hai em út về nghỉ, để hai người kia nguội lại", { stamina: 8, affinity: { sohee: 6, minji: 6, seoyeon: -3 } }, "ev_fight_leave")
+        ]);
+        S("ev_fight_talk", "seoyeon", ["seoyeon", "yuna"], "...Chị xin lỗi. Chị sợ quá nên quên mất mấy đứa cũng đang sợ. Mai mình chia lại lịch, cùng quyết định.", "g_sohee");
+        S("ev_fight_side", "yuna", ["yuna", "hayoon"], "Được. Tớ tập. Nhưng lần sau cậu nghe tớ nói hết đã nhé.", "g_sohee");
+        S("ev_fight_leave", "yuna", ["yuna", "seoyeon"], "Chị ơi... em xin lỗi vì to tiếng. Sáng mai mình tập lại, em dậy sớm cùng chị.", "g_sohee");
+        gate("g_sohee", "sohee", 62, "p_so1", "a11");
+        S("p_so1", "sohee", ["sohee", "hayoon"], "Chị Ha-yoon ơi, em hay nghĩ mình là người kém nhất nhóm ạ. Có phải vì em mà các chị cãi nhau không ạ?", "p_so2",
+          { location: STUDIO + " • Sân thượng", msg: { thread: "dm_sohee", sender: "Em So-hee", text: "Chị ơi em ghi âm lại đoạn hát của em rồi, chị nghe thử giúp em được không ạ?", reply: "Gửi chị đi. Chị nghe ngay!", answer: "Dạ!! Em gửi liền ạ 💗" } });
+        Q("p_so2", "hayoon", ["hayoon", "sohee"], "Bạn nói với em ấy:", [
+          ch("“Không phải lỗi của em. Mai chị tập riêng đoạn của em cùng em nhé.”", { affinity: { sohee: 12 }, stamina: -6 }, "p_so3", { flag: "bond_sohee" }),
+          ch("“Đừng nghĩ nhiều, đi ngủ đi em.”", { affinity: { sohee: 2 } }, "a11")
+        ]);
+        S("p_so3", "sohee", ["sohee"], "Dạ! Em sẽ không trốn ở hàng sau nữa. Chị nhìn em hát nha chị.", "a11");
+        activity("a11", "WEEK 11 • FINAL SPRINT", "Ngày Cuối Cùng", "Chỉ còn một buổi trống trước đêm đánh giá. Bạn muốn dành nó cho điều gì?", [
+          "Bạn thu âm lại toàn bộ phần của mình và nghe từng câu một.",
+          ["yuna", "Chạy trọn bài một lần nữa nào! Lần này cười lên, tụi mình đang debut đấy!"],
+          ["minji", "Em xin quay chung một đoạn với chị ạ. Sau này mình xem lại chắc sẽ nhớ lắm."],
+          "Cả nhóm tắt đèn sớm, nằm kể chuyện thời mới vào công ty rồi ngủ quên lúc nào không hay."
+        ], "w12_1");
+      });
+
+      /* ---------- Trước công bố: chọn người ở bên (mở kết riêng) ---------- */
+      const near = (id, name, label) => ch(label, {}, "w12_4", {
+        flag: "share_" + id,
+        when: () => state.flags["bond_" + id] && state.affinity[id] >= 75
+      });
+      insertBefore("w12_4", "w12_share", () => {
+        Q("w12_share", "narrator", ["hayoon"], "Trong lúc hội đồng bàn bạc, bạn muốn ngồi cạnh ai? (Người nào bạn đã thật sự thân mới xuất hiện ở đây.)", [
+          ch("Nắm tay cả bốn người", {}, "w12_4"),
+          near("seoyeon", "Seo-yeon", "Ngồi cạnh chị Seo-yeon"),
+          near("yuna", "Yu-na", "Tựa vai Yu-na"),
+          near("minji", "Min-ji", "Đến bên em Min-ji"),
+          near("sohee", "So-hee", "Ôm em So-hee")
+        ]);
+      });
+    })();
+
+    /* =========================================================================
        6. CORE ENGINE & NAVIGATION
        ========================================================================= */
     (async function boot() {
@@ -3780,6 +3946,7 @@
       el.className = `px-4 py-2.5 rounded-2xl border backdrop-blur-md shadow-lg text-xs font-bold transition-all duration-300 ${styles[type] || styles.info}`;
       el.innerText = msg;
       container.appendChild(el);
+      while (container.children.length > 3) container.firstElementChild.remove();
       setTimeout(() => {
         el.style.opacity = "0";
         el.style.transform = "translateX(18px)";
@@ -3868,7 +4035,7 @@
         for (const [m, delta] of Object.entries(effect.affinity)) {
           if (state.affinity[m] !== undefined) {
             state.affinity[m] = Math.max(0, Math.min(100, state.affinity[m] + delta));
-            summary.push(`🩷 ${CHARACTERS[m]?.shortName || m} +${delta}`);
+            summary.push(`🩷 ${CHARACTERS[m]?.shortName || m} ${delta > 0 ? "+" : ""}${delta}`);
           }
         }
       }
@@ -3995,6 +4162,30 @@
       }
     }
 
+    function pushStoryMessage(m) {
+      if (!state.unlockedThreads.includes(m.thread)) state.unlockedThreads.push(m.thread);
+      state.chatHistory[m.thread].push({ sender: m.sender, text: m.text, time: "Vừa xong" });
+      state.pendingReplies[m.thread] = [{ text: m.reply, effect: { affinity: { [m.thread.slice(3)]: 5 } }, reply: m.answer }];
+      state.hasUnreadPhone = true;
+      updateHUD();
+      showToast("💬 " + m.sender + " nhắn tin riêng cho bạn!", "phone");
+    }
+
+    /* Ghi đủ mọi chỉ số bị tác động ngay trên nút lựa chọn */
+    function choiceLabel(c) {
+      const e = c.effect || {};
+      const sign = v => (v > 0 ? "+" : "") + v;
+      const parts = [];
+      if (e.vocal) parts.push(sign(e.vocal) + " Vocal");
+      if (e.popularity) parts.push(sign(e.popularity) + " Popularity");
+      if (e.stamina) parts.push(sign(e.stamina) + " Stamina");
+      const by = {};
+      for (const [m, v] of Object.entries(e.affinity || {})) (by[v] = by[v] || []).push(CHARACTERS[m].shortName);
+      for (const [v, names] of Object.entries(by)) parts.push(sign(Number(v)) + " " + (names.length === 4 ? "cả nhóm" : names.join(" & ")));
+      const text = c.label.replace(/\s*\([^()]*\)\s*$/, "");
+      return parts.length ? `${text} (${parts.join(", ")})` : text;
+    }
+
     function refreshStageCharactersOnly() {
       const node = STORY_NODES[state.currentNodeId];
       if (!node) return;
@@ -4015,6 +4206,12 @@
     function renderNode(nodeId) {
       const node = STORY_NODES[nodeId];
       if (!node) return;
+      state.flags = state.flags || {};
+      if (node.gate) {
+        const g = node.gate;
+        renderNode(state.affinity[g.member] >= g.min ? g.yes : g.no);
+        return;
+      }
       if (autoPlayTimer) clearTimeout(autoPlayTimer);
 
       state.currentNodeId = nodeId;
@@ -4032,6 +4229,11 @@
       if (node.triggerEvent && !state["triggered_" + node.triggerEvent]) {
         state["triggered_" + node.triggerEvent] = true;
         triggerPhoneStoryEvent(node.triggerEvent);
+      }
+
+      if (node.msg && !state["msg_" + nodeId]) {
+        state["msg_" + nodeId] = true;
+        pushStoryMessage(node.msg);
       }
 
       refreshStageCharactersOnly();
@@ -4062,13 +4264,14 @@
         choiceOverlay.classList.remove("hidden");
         nextInd.classList.add("hidden");
         choiceContainer.innerHTML = "";
-        node.choices.forEach(ch => {
+        node.choices.filter(c => !c.when || c.when()).forEach(ch => {
           const btn = document.createElement("button");
           btn.className = "choice-card-btn w-full text-left px-4 py-3.5 rounded-2xl text-xs sm:text-sm font-bold text-[#4a353b] cursor-pointer flex items-center justify-between gap-3";
-          btn.innerHTML = `<span class="leading-snug">${ch.label}</span><span class="text-[#d81b60] font-extrabold text-base shrink-0">➔</span>`;
+          btn.innerHTML = `<span class="leading-snug">${choiceLabel(ch)}</span><span class="text-[#d81b60] font-extrabold text-base shrink-0">➔</span>`;
           btn.onclick = e => {
             e.stopPropagation();
             applyEffects(ch.effect);
+            if (ch.flag) state.flags[ch.flag] = true;
             renderNode(ch.next);
             saveGame(false); // lưu SAU khi chuyển cảnh, tránh tải lại bị cộng điểm 2 lần
           };
@@ -4168,17 +4371,32 @@
       let title = "";
       let desc = "";
 
+      const TRUE_END = { vocal: 75, pop: 60, aff: 78 };
+      const NORMAL_END = { vocal: 66, aff: 70 };
+      const shared = ["seoyeon", "yuna", "minji", "sohee"].find(id => state.flags && state.flags["share_" + id] && state.vocal >= 55);
+      const MEMBER_END = {
+        seoyeon: ["Hai Người Giữ Lửa", "AURORA được chọn debut. Chị Seo-yeon trao cho bạn chiếc sổ lịch tập cũ: từ nay trưởng nhóm có một người cùng gánh. Đêm đó hai chị em ngồi viết lời cho bài hát đầu tiên của nhóm."],
+        yuna: ["Đội Hai Người Cùng Tuổi", "AURORA được chọn debut. Sân khấu đầu tiên, Yu-na hát trọn đoạn solo không hề run, rồi quay sang tìm bạn trước cả khi nhìn khán giả. Lời hứa tối hôm ấy đã được giữ."],
+        minji: ["Center Không Còn Một Mình", "AURORA được chọn debut. Trước giờ lên sân khấu, Min-ji nắm tay bạn và nói em không còn sợ làm sai nữa, vì em biết sẽ có chị đỡ."],
+        sohee: ["Giọng Hát Bước Ra Hàng Đầu", "AURORA được chọn debut. So-hee tự xin hát câu mở đầu của đoạn kết, và hát thật to. Em bảo đó là bài hát dành tặng chị Ha-yoon."]
+      };
+
       if (state.stamina <= 15) {
         badge = "BAD ENDING • EXHAUSTION";
         badgeClass = "bg-rose-100 text-rose-700 border border-rose-300";
         title = "Gục Ngã Trước Giờ G";
         desc = "Vì luyện tập quá sức mà bỏ qua việc hồi phục thể lực, bạn bị kiệt sức ngay trước buổi tổng duyệt cuối cùng. BIGHIT MUSIC buộc phải tạm hoãn suất debut của bạn để đảm bảo sức khỏe.";
-      } else if (state.vocal >= 75 && state.popularity >= 60 && avgAff >= 70) {
+      } else if (shared) {
+        badge = "KẾT RIÊNG • " + CHARACTERS[shared].shortName.toUpperCase();
+        badgeClass = "bg-[#fff0f5] text-[#d81b60] border border-pink-300";
+        title = MEMBER_END[shared][0];
+        desc = MEMBER_END[shared][1];
+      } else if (state.vocal >= TRUE_END.vocal && state.popularity >= TRUE_END.pop && avgAff >= TRUE_END.aff && !shared) {
         badge = "TRUE ENDING • ALL-KILL MONSTER ROOKIE";
         badgeClass = "bg-[#fff0f5] text-[#d81b60] border border-pink-300";
         title = "AURORA DEBUT — TÂN BINH KHỦNG LONG TOÀN CẦU!";
         desc = "Cả 5 chị em (chị Seo-yeon, Ha-yoon, Yu-na, em Min-ji, em So-hee) chính thức debut dưới trướng BIGHIT MUSIC! Giọng hát live bùng nổ cùng visual tỏa sáng của Lee Ha-yoon đứng #1 xu hướng toàn cầu, nhận lời chúc mừng từ tiền bối BTS và tiền bối TXT!";
-      } else if (state.vocal >= 60 && avgAff >= 55) {
+      } else if (state.vocal >= NORMAL_END.vocal && avgAff >= NORMAL_END.aff && !shared) {
         badge = "NORMAL ENDING • OFFICIAL DEBUT";
         badgeClass = "bg-pink-50 text-[#ad1457] border border-pink-200";
         title = "Chính Thức Ra Mắt Cùng 5 Mảnh Ghép";
