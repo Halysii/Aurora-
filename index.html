@@ -1956,7 +1956,40 @@
   #title-screen .sprite-lineup-img { height: min(52vh, 420px); }
 }
 </style>
-</head>
+<style id="phone2-css">
+.ph-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.ph-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ph-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ph-thumb{aspect-ratio:3/4;overflow:hidden;background:#fdf2ec}
+.ph-thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.ph-detail{height:16rem;background:#fdf2ec;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.ph-detail img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:top;display:block}
+#phone-modal .ph-tabs button{min-width:0}
+</style><style id="ui3-css">
+#dialogue-text{font-weight:700 !important;font-size:17px !important;line-height:1.65 !important;min-height:4.8rem !important}
+@media (min-width:640px){#dialogue-text{font-size:20px !important;min-height:5.6rem !important}}
+.aff-tag{position:absolute;top:2%;left:50%;transform:translateX(-50%);z-index:5;white-space:nowrap;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid #f9a8c9;color:#d81b60;font-weight:800;font-size:11px;box-shadow:0 2px 8px rgba(233,106,150,.25)}
+.aff-tag i{font-style:normal;color:#7d5a63;font-weight:700;margin-right:3px}
+#characters-layer > div{position:relative}
+#aff-panel{position:fixed;top:70px;left:10px;z-index:45;width:232px;padding:10px 12px;border-radius:18px;background:rgba(255,253,252,.97);border:2px solid #f9c6da;box-shadow:0 10px 30px rgba(74,53,59,.18)}
+#aff-panel.hidden{display:none}
+.aff-row{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#4a353b;margin-top:6px}
+.aff-row .nm{width:62px}.aff-row .bar{flex:1;height:8px;border-radius:99px;background:#fde4ee;overflow:hidden}
+.aff-row .bar b{display:block;height:100%;background:linear-gradient(90deg,#f9a8c9,#e96a96);transition:width .4s}
+.aff-row .v{width:34px;text-align:right;color:#d81b60}
+#week-card{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:radial-gradient(circle at 50% 40%,#fff6fa 0%,#ffe3ee 60%,#fbd0e2 100%);opacity:0;pointer-events:none;transition:opacity .5s ease}
+#week-card.show{opacity:1;pointer-events:auto}
+#week-card .wk-eyebrow{font-size:13px;letter-spacing:.4em;font-weight:800;color:#e96a96}
+#week-card .wk-num{font-size:clamp(64px,16vw,150px);font-weight:900;color:#d81b60;line-height:1;margin-top:6px;text-shadow:0 6px 24px rgba(233,106,150,.3)}
+#week-card .wk-num small{font-size:.32em;color:#e96a96;font-weight:800}
+#week-card .wk-title{font-size:clamp(16px,3.4vw,26px);font-weight:800;color:#4a353b;margin-top:14px;padding:0 24px;text-align:center}
+#week-card .wk-dots{display:flex;gap:7px;margin-top:22px}
+#week-card .wk-dots span{width:14px;height:14px;border-radius:99px;background:#f7c3d6}
+#week-card .wk-dots span.on{background:#e96a96}
+#week-card .wk-dots span.cur{background:#d81b60;box-shadow:0 0 0 4px rgba(216,27,96,.2)}
+#week-card .wk-hint{margin-top:26px;font-size:11px;color:#9e7b84;font-weight:700}
+</style></head>
 <body class="bg-[#fff9f5] text-[#4a353b] antialiased selection:bg-pink-400 selection:text-white">
 
   <!-- TOAST NOTIFICATION CONTAINER -->
@@ -2211,10 +2244,10 @@
             LEE HA YOON (18) <span class="text-pink-300 font-normal">|</span> <span class="text-[#d81b60] font-bold text-xs sm:text-sm">VISUAL • LEAD VOCAL</span>
           </div>
           <div class="flex flex-wrap items-center gap-3 sm:gap-4 mt-2.5 pt-2.5 border-t border-pink-100 text-xs font-bold text-[#7d5a63]">
-            <span class="flex items-center gap-1"><span>⚡</span> Stamina</span>
-            <span class="flex items-center gap-1"><span>🎵</span> Vocal</span>
-            <span class="flex items-center gap-1"><span>👍</span> Popularity</span>
-            <span class="flex items-center gap-1"><span>🩷</span> Affinity</span>
+            <span class="flex items-center gap-1"><span>⚡</span> Thể lực</span>
+            <span class="flex items-center gap-1"><span>🎵</span> Giọng hát</span>
+            <span class="flex items-center gap-1"><span>👍</span> Độ nổi tiếng</span>
+            <span class="flex items-center gap-1"><span>🩷</span> Thân thiết</span>
           </div>
         </div>
 
@@ -2272,7 +2305,7 @@
             <span class="text-xs">⚡</span>
             <div class="flex-1">
               <div class="flex justify-between text-[9px] sm:text-[10px] font-bold text-[#7d5a63] whitespace-nowrap gap-1">
-                <span class="hidden xl:inline">Stamina</span>
+                <span class="hidden xl:inline">Thể lực</span>
                 <span id="stat-stamina-val" class="text-emerald-600">85%</span>
               </div>
               <div class="w-full h-1 bg-pink-100 rounded-full overflow-hidden mt-0.5">
@@ -2285,7 +2318,7 @@
             <span class="text-xs">🎵</span>
             <div class="flex-1">
               <div class="flex justify-between text-[9px] sm:text-[10px] font-bold text-[#7d5a63] whitespace-nowrap gap-1">
-                <span class="hidden xl:inline">Vocal</span>
+                <span class="hidden xl:inline">Giọng hát</span>
                 <span id="stat-vocal-val" class="text-sky-600">42</span>
               </div>
               <div class="w-full h-1 bg-pink-100 rounded-full overflow-hidden mt-0.5">
@@ -2298,7 +2331,7 @@
             <span class="text-xs">👍</span>
             <div class="flex-1">
               <div class="flex justify-between text-[9px] sm:text-[10px] font-bold text-[#7d5a63] whitespace-nowrap gap-1">
-                <span class="hidden xl:inline">Popularity</span>
+                <span class="hidden xl:inline">Nổi tiếng</span>
                 <span id="stat-pop-val" class="text-amber-600">35</span>
               </div>
               <div class="w-full h-1 bg-pink-100 rounded-full overflow-hidden mt-0.5">
@@ -2307,11 +2340,11 @@
             </div>
           </div>
 
-          <div class="glass-card px-2 py-1 rounded-xl flex items-center gap-1.5 min-w-[74px] lg:min-w-[96px] shrink-0">
+          <div onclick="toggleAffPanel()" title="Xem độ thân thiết từng thành viên" class="glass-card px-2 py-1 rounded-xl flex items-center gap-1.5 min-w-[74px] lg:min-w-[96px] shrink-0 cursor-pointer">
             <span class="text-xs">🩷</span>
             <div class="flex-1">
               <div class="flex justify-between text-[9px] sm:text-[10px] font-bold text-[#7d5a63] whitespace-nowrap gap-1">
-                <span class="hidden xl:inline">Affinity</span>
+                <span class="hidden xl:inline">Thân thiết</span>
                 <span id="stat-aff-val" class="text-[#e96a96]">55%</span>
               </div>
               <div class="w-full h-1 bg-pink-100 rounded-full overflow-hidden mt-0.5">
@@ -2425,13 +2458,12 @@
       </div>
 
       <!-- Tabs -->
-      <div class="grid grid-cols-2 bg-[#fdf2ec] p-1.5 gap-1.5 border-b border-pink-100">
-        <button id="tab-chat" onclick="switchPhoneTab('chat')" class="py-2 rounded-2xl text-xs font-extrabold bg-[#e96a96] text-white transition flex items-center justify-center gap-1.5 cursor-pointer shadow-sm">
-          💬 KakaoTalk
-        </button>
-        <button id="tab-sns" onclick="switchPhoneTab('sns')" class="py-2 rounded-2xl text-xs font-bold text-[#7d5a63] hover:text-[#d81b60] transition flex items-center justify-center gap-1.5 cursor-pointer">
-          🌐 Weverse / Pann
-        </button>
+      <div class="ph-tabs bg-[#fdf2ec] p-1.5 border-b border-pink-100">
+        <button id="tab-chat" onclick="switchPhoneTab('chat')" class="py-2 rounded-2xl text-[10px] font-extrabold bg-[#e96a96] text-white transition flex flex-col items-center justify-center gap-0.5 cursor-pointer shadow-sm"><span class="text-sm">💬</span>Kakao</button>
+        <button id="tab-sns" onclick="switchPhoneTab('sns')" class="py-2 rounded-2xl text-[10px] font-bold text-[#7d5a63] hover:text-[#d81b60] transition flex flex-col items-center justify-center gap-0.5 cursor-pointer"><span class="text-sm">🌐</span>Weverse</button>
+        <button id="tab-gallery" onclick="switchPhoneTab('gallery')" class="py-2 rounded-2xl text-[10px] font-bold text-[#7d5a63] hover:text-[#d81b60] transition flex flex-col items-center justify-center gap-0.5 cursor-pointer"><span class="text-sm">🖼</span>Ảnh</button>
+        <button id="tab-journal" onclick="switchPhoneTab('journal')" class="py-2 rounded-2xl text-[10px] font-bold text-[#7d5a63] hover:text-[#d81b60] transition flex flex-col items-center justify-center gap-0.5 cursor-pointer"><span class="text-sm">📓</span>Nhật ký</button>
+        <button id="tab-call" onclick="switchPhoneTab('call')" class="py-2 rounded-2xl text-[10px] font-bold text-[#7d5a63] hover:text-[#d81b60] transition flex flex-col items-center justify-center gap-0.5 cursor-pointer"><span class="text-sm">📞</span>Liên lạc</button>
       </div>
 
       <!-- KAKAOTALK VIEW -->
@@ -2449,6 +2481,10 @@
         </div>
         <div id="sns-feed-list" class="space-y-3"></div>
       </div>
+
+      <div id="phone-gallery-view" class="hidden flex-1 overflow-y-auto p-3 bg-[#fdf2ec]"></div>
+      <div id="phone-journal-view" class="hidden flex-1 overflow-y-auto p-3 space-y-2.5 bg-[#fdf2ec]"></div>
+      <div id="phone-call-view" class="hidden flex-1 overflow-y-auto p-3 space-y-2.5 bg-[#fdf2ec]"></div>
 
       <!-- Close Bar -->
       <div class="bg-white py-2.5 px-4 border-t border-pink-100 flex justify-center">
@@ -3433,6 +3469,11 @@
       history: [],
       unlockedThreads: ["group_aurora", "dm_yuna"],
       activeThread: "group_aurora",
+      seen: {},
+      memories: {},
+      journal: [],
+      contactLog: {},
+      postLog: {},
       chatHistory: {
         group_aurora: [
           { sender: "Chị Seo-yeon", text: "Chào 4 em! Sáng nay 9h tụi mình họp đội hình ở STUDIO 01 nhé.", time: "08:15" },
@@ -3545,17 +3586,17 @@
         text: "Ánh mắt của chị Seo-yeon và 3 thành viên còn lại đều hướng về phía bạn. Bạn sẽ mở lời thế nào trong buổi họp đội hình đầu tiên?",
         choices: [
           {
-            label: "“Chị Seo-yeon yên tâm, em sẽ luyện vocal gấp đôi để giọng hát mở đầu thật bùng nổ!” (+6 Vocal, +7 Seo-yeon & Min-ji)",
+            label: "“Chị Seo-yeon yên tâm, em sẽ luyện vocal gấp đôi để giọng hát mở đầu thật bùng nổ!” (+6 Giọng hát, +7 Seo-yeon & Min-ji)",
             effect: { vocal: 6, affinity: { seoyeon: 7, minji: 7 }, stamina: -5 },
             next: "w1_5a"
           },
           {
-            label: "“Mỗi chị em mình đều có màu sắc riêng — tụi mình hãy ghép điểm mạnh của cả 5 lại!” (+8 Yu-na & So-hee, +4 Popularity)",
+            label: "“Mỗi chị em mình đều có màu sắc riêng — tụi mình hãy ghép điểm mạnh của cả 5 lại!” (+8 Yu-na & So-hee, +4 Độ nổi tiếng)",
             effect: { affinity: { yuna: 8, sohee: 8 }, popularity: 4 },
             next: "w1_5b"
           },
           {
-            label: "Đề xuất với chị Seo-yeon lập lịch tập luyện khoa học để giữ sức bền suốt 12 tuần (+8 Stamina, +5 Seo-yeon)",
+            label: "Đề xuất với chị Seo-yeon lập lịch tập luyện khoa học để giữ sức bền suốt 12 tuần (+8 Thể lực, +5 Seo-yeon)",
             effect: { stamina: 8, vocal: 3, affinity: { seoyeon: 5 } },
             next: "w1_5c"
           }
@@ -3596,22 +3637,22 @@
         text: "Chỉ còn ít ngày nữa là đến kỳ đánh giá live đầu tiên. Bạn hãy chọn hoạt động trọng tâm tuần này (Nhớ mở 📱 Phone để kiểm tra tin nhắn mới từ các chị em nhé!):",
         choices: [
           {
-            label: "🎵 Luyện thanh & xử lý nốt cao trong phòng thu (+13 Vocal, -16 Stamina, +5 Min-ji)",
+            label: "🎵 Luyện thanh & xử lý nốt cao trong phòng thu (+13 Giọng hát, -16 Thể lực, +5 Min-ji)",
             effect: { vocal: 13, stamina: -16, affinity: { minji: 5 } },
             next: "w4_1"
           },
           {
-            label: "💃 Tập vũ đạo đồng bộ cùng chị Seo-yeon & Yu-na (+9 Vocal, +8 Seo-yeon & Yu-na, -14 Stamina)",
+            label: "💃 Tập vũ đạo đồng bộ cùng chị Seo-yeon & Yu-na (+9 Giọng hát, +8 Seo-yeon & Yu-na, -14 Thể lực)",
             effect: { vocal: 9, stamina: -14, affinity: { seoyeon: 8, yuna: 8 } },
             next: "w4_1"
           },
           {
-            label: "📸 Quay vlog hậu trường cùng em So-hee & chụp ảnh profile (+12 Popularity, +6 So-hee, -8 Stamina)",
+            label: "📸 Quay vlog hậu trường cùng em So-hee & chụp ảnh profile (+12 Độ nổi tiếng, +6 So-hee, -8 Thể lực)",
             effect: { popularity: 12, stamina: -8, affinity: { sohee: 6 } },
             next: "w4_1"
           },
           {
-            label: "🛌 Nghỉ ngơi hồi phục cổ họng & ngủ đủ giấc (+24 Stamina, +2 Vocal)",
+            label: "🛌 Nghỉ ngơi hồi phục cổ họng & ngủ đủ giấc (+24 Thể lực, +2 Giọng hát)",
             effect: { stamina: 24, vocal: 2 },
             next: "w4_1"
           }
@@ -3681,7 +3722,7 @@
         text: "Không khí trong phòng tập bắt đầu căng thẳng khi đồng hồ điểm 22:00. Là chị lớn hơn Min-ji và So-hee, bạn quyết định xử lý đoạn đội hình này ra sao?",
         choices: [
           {
-            label: "Chủ động điều chỉnh bước di chuyển của chị để tôn lên cú xoay Center của em Min-ji (+10 Min-ji, +8 Vocal)",
+            label: "Chủ động điều chỉnh bước di chuyển của chị để tôn lên cú xoay Center của em Min-ji (+10 Min-ji, +8 Giọng hát)",
             effect: { affinity: { minji: 10, seoyeon: 5 }, vocal: 8, stamina: -10 },
             next: "w4_4"
           },
@@ -3737,17 +3778,17 @@
         text: "Trước làn sóng hoài nghi từ cư dân mạng ngay trước thềm chốt danh sách debut, bạn sẽ bàn với chị Seo-yeon và đề xuất phương án nào với Giám đốc Jung?",
         choices: [
           {
-            label: "Đề nghị quay bản Live Band Acapella không chỉnh sửa để chứng minh giọng hát thật (+14 Vocal, +14 Popularity, -18 Stamina)",
+            label: "Đề nghị quay bản Live Band Acapella không chỉnh sửa để chứng minh giọng hát thật (+14 Giọng hát, +14 Độ nổi tiếng, -18 Thể lực)",
             effect: { vocal: 14, popularity: 14, stamina: -18, affinity: { seoyeon: 8, yuna: 8 } },
             next: "sched_2"
           },
           {
-            label: "Tung video tập nhảy 1-take góc cố định cùng lời rap tự viết của chị Seo-yeon & em Min-ji (+10 Vocal, +12 Popularity, +10 Min-ji & Seo-yeon)",
+            label: "Tung video tập nhảy 1-take góc cố định cùng lời rap tự viết của chị Seo-yeon & em Min-ji (+10 Giọng hát, +12 Độ nổi tiếng, +10 Min-ji & Seo-yeon)",
             effect: { vocal: 10, popularity: 12, stamina: -14, affinity: { minji: 10, seoyeon: 10 } },
             next: "sched_2"
           },
           {
-            label: "Tạm khóa bình luận tiêu cực, bảo vệ tâm lý cho hai em út và tập trung hoàn thiện bài diễn (+16 Stamina, +10 So-hee & Yu-na)",
+            label: "Tạm khóa bình luận tiêu cực, bảo vệ tâm lý cho hai em út và tập trung hoàn thiện bài diễn (+16 Thể lực, +10 So-hee & Yu-na)",
             effect: { stamina: 16, vocal: 6, affinity: { sohee: 10, yuna: 10 } },
             next: "sched_2"
           }
@@ -3763,17 +3804,17 @@
         text: "Chỉ còn đúng 1 tuần nữa là bước lên sân khấu Final Debut Evaluation trước toàn bộ ban lãnh đạo BIGHIT MUSIC & HYBE LABELS. Bạn chọn chuẩn bị gì cho tuần cuối cùng?",
         choices: [
           {
-            label: "🔥 Tổng duyệt cường độ cao toàn bộ tiết mục sân khấu (+15 Vocal, +8 Popularity, -20 Stamina)",
+            label: "🔥 Tổng duyệt cường độ cao toàn bộ tiết mục sân khấu (+15 Giọng hát, +8 Độ nổi tiếng, -20 Thể lực)",
             effect: { vocal: 15, popularity: 8, stamina: -20, affinity: { seoyeon: 6, minji: 6 } },
             next: "w12_1"
           },
           {
-            label: "✨ Luyện thần thái biểu cảm Ending Fairy & giao lưu fan (+14 Popularity, +7 Vocal, -10 Stamina)",
+            label: "✨ Luyện thần thái biểu cảm Ending Fairy & giao lưu fan (+14 Độ nổi tiếng, +7 Giọng hát, -10 Thể lực)",
             effect: { popularity: 14, vocal: 7, stamina: -10, affinity: { yuna: 6, sohee: 6 } },
             next: "w12_1"
           },
           {
-            label: "🍵 Ngủ đủ giấc & tổ chức tiệc trà gắn kết 5 chị em (+28 Stamina, +10 Affinity tất cả)",
+            label: "🍵 Ngủ đủ giấc & tổ chức tiệc trà gắn kết 5 chị em (+28 Thể lực, +10 thân thiết tất cả)",
             effect: { stamina: 28, affinity: { seoyeon: 10, yuna: 10, minji: 10, sohee: 10 } },
             next: "w12_1"
           }
@@ -3815,7 +3856,7 @@
       w12_3: {
         chars: [{ id: "jung", expr: "serious", active: true }],
         speaker: "jung",
-        text: "Màn trình diễn kết thúc. Hội đồng đã tổng hợp toàn bộ chỉ số từ Tuần 1 đến Tuần 12: Thể lực sân khấu (Stamina), Thực lực Vocal, Sức hút công chúng (Popularity) và Độ gắn kết nhóm (Affinity)...",
+        text: "Màn trình diễn kết thúc. Hội đồng đã tổng hợp toàn bộ chỉ số từ Tuần 1 đến Tuần 12: Thể lực sân khấu, Thực lực giọng hát, Sức hút công chúng và Độ thân thiết của cả nhóm...",
         next: "w12_4"
       },
       w12_4: {
@@ -4667,6 +4708,38 @@
     })();
 
     /* =========================================================================
+       5g. KIỆT SỨC: khi thể lực về 0, nhân vật gục ngã
+       ========================================================================= */
+    (function expandStory6() {
+      const N = STORY_NODES;
+      const STUDIO = "BIGHIT MUSIC PRACTICE STUDIO 01";
+      const C = (...ids) => ids.map((id, i) => ({ id, expr: "happy", active: i === 0 }));
+      const S = (id, speaker, chars, text, next, extra) => { N[id] = Object.assign({ speaker, chars: C(...chars), text, next }, extra); };
+      const Q = (id, speaker, chars, text, choices, extra) => { N[id] = Object.assign({ speaker, chars: C(...chars), text, choices }, extra); };
+      const ch = (label, effect, next) => ({ label, effect, next });
+      const all = n => ({ seoyeon: n, yuna: n, minji: n, sohee: n });
+      N.collapse_back = { resume: true };
+
+      /* Lần đầu */
+      S("collapse_1", "narrator", ["hayoon"], "Giữa nhịp thứ ba, mắt bạn tối sầm. Tiếng nhạc xa dần như bị nhấn chìm xuống nước, sàn tập nghiêng đi, rồi mọi thứ im bặt.", "collapse_2", { location: STUDIO + " • Phòng y tế" });
+      S("collapse_2", "daeho", ["daeho", "hayoon"], "Em tỉnh rồi à? Đừng ngồi dậy vội. Em ngất gần mười phút, bác sĩ bảo là kiệt sức. Anh đã báo với giám đốc, hôm nay em không được tập nữa.", "collapse_3");
+      S("collapse_3", "yuna", ["yuna", "minji", "sohee"], "Cậu làm tụi tớ sợ chết khiếp! Tớ đã bảo là nghỉ đi mà! Lần sau cậu mà làm thế nữa, tớ... tớ mách chị Seo-yeon đó!", "collapse_q");
+      Q("collapse_q", "narrator", ["hayoon", "daeho"], "Bác sĩ dặn phải nghỉ ngơi. Bạn muốn xử lý thế nào?", [
+        ch("Nghỉ hẳn hai ngày, nghe theo lời bác sĩ", { stamina: 45, vocal: -3, popularity: -2 }, "collapse_back"),
+        ch("Nghỉ một ngày rồi xin quay lại tập nhẹ", { stamina: 30, vocal: -1, affinity: all(-2) }, "collapse_back")
+      ]);
+
+      /* Lần thứ hai trở đi */
+      S("collapse2_1", "narrator", ["hayoon"], "Cơ thể bạn đã gửi tín hiệu nhiều lần, nhưng bạn vẫn cố. Lần này bạn không nhớ mình gục xuống lúc nào, chỉ nghe tiếng ai đó gọi tên mình thật xa.", "collapse2_2", { location: STUDIO + " • Phòng y tế" });
+      S("collapse2_2", "jung", ["jung", "daeho"], "Lần thứ hai. Tôi không cần một trainee gục ngã trước khi debut. Nếu còn lần nữa, tôi sẽ buộc phải cân nhắc lại đội hình. Anh Dae-ho, lập lịch nghỉ bắt buộc cho em ấy.", "collapse2_3");
+      S("collapse2_3", "daeho", ["daeho", "hayoon"], "Ha-yoon à, anh xin em, đừng ép mình nữa. Cả nhóm cần em còn đứng được đến ngày cuối, không phải em gục ở giữa chừng.", "collapse2_q");
+      Q("collapse2_q", "narrator", ["hayoon", "daeho"], "Bạn nhìn trần phòng y tế, tim đập chậm và nặng. Bạn nói:", [
+        ch("“Em hứa sẽ nghỉ đủ. Em sẽ không để chuyện này xảy ra lần nữa.”", { stamina: 50, vocal: -4, popularity: -3 }, "collapse_back"),
+        ch("“Em vẫn muốn theo kịp mọi người. Em chỉ cần ngủ một đêm.”", { stamina: 35, vocal: -3, affinity: all(-3) }, "collapse_back")
+      ]);
+    })();
+
+    /* =========================================================================
        6. CORE ENGINE & NAVIGATION
        ========================================================================= */
     (async function boot() {
@@ -4788,7 +4861,23 @@
         }
       }
       if (summary.length > 0) showToast(summary.join("  •  "), "good");
+      if (typeof effect.stamina === "number" && effect.stamina < 0 && state.stamina > 0 && state.stamina <= 20) {
+        showToast("⚠ Thể lực sắp cạn, hãy nghỉ ngơi trước khi gục ngã!", "warn");
+      }
       updateHUD();
+    }
+
+    function renderAffPanel() {
+      const p = document.getElementById("aff-panel");
+      if (!p || p.classList.contains("hidden")) return;
+      const rows = ["seoyeon", "yuna", "minji", "sohee"].map(id => `<div class="aff-row"><span class="nm">${CHARACTERS[id].shortName}</span><span class="bar"><b style="width:${state.affinity[id]}%"></b></span><span class="v">${state.affinity[id]}%</span></div>`).join("");
+      p.innerHTML = `<div style="font-size:11px;font-weight:800;color:#e96a96;letter-spacing:.08em">🩷 ĐỘ THÂN THIẾT</div>${rows}`;
+    }
+    function toggleAffPanel() {
+      let p = document.getElementById("aff-panel");
+      if (!p) { p = document.createElement("div"); p.id = "aff-panel"; p.className = "hidden"; document.body.appendChild(p); }
+      p.classList.toggle("hidden");
+      renderAffPanel();
     }
 
     function updateHUD() {
@@ -4806,6 +4895,10 @@
       document.getElementById("stat-pop-bar").style.width = `${state.popularity}%`;
 
       const avgAff = getAverageAffinity();
+      document.querySelectorAll(".aff-tag").forEach(t => {
+        t.innerHTML = `<i>🩷 ${CHARACTERS[t.dataset.id]?.shortName || t.dataset.id}</i>${state.affinity[t.dataset.id]}%`;
+      });
+      renderAffPanel();
       document.getElementById("stat-aff-val").innerText = `${avgAff}%`;
       document.getElementById("stat-aff-bar").style.width = `${avgAff}%`;
 
@@ -4924,9 +5017,9 @@
       const e = c.effect || {};
       const sign = v => (v > 0 ? "+" : "") + v;
       const parts = [];
-      if (e.vocal) parts.push(sign(e.vocal) + " Vocal");
-      if (e.popularity) parts.push(sign(e.popularity) + " Popularity");
-      if (e.stamina) parts.push(sign(e.stamina) + " Stamina");
+      if (e.vocal) parts.push(sign(e.vocal) + " Giọng hát");
+      if (e.popularity) parts.push(sign(e.popularity) + " Độ nổi tiếng");
+      if (e.stamina) parts.push(sign(e.stamina) + " Thể lực");
       const by = {};
       for (const [m, v] of Object.entries(e.affinity || {})) (by[v] = by[v] || []).push(CHARACTERS[m].shortName);
       for (const [v, names] of Object.entries(by)) parts.push(sign(Number(v)) + " " + (names.length === 4 ? "cả nhóm" : names.join(" & ")));
@@ -4946,6 +5039,13 @@
           const wrap = document.createElement("div");
           wrap.className = `char-enter flex flex-col items-center justify-end ${c.active ? "char-speaking" : "char-dimmed"}`;
           wrap.innerHTML = visualHtml;
+          if (c.id !== "hayoon" && state.affinity[c.id] !== undefined) {
+            const tag = document.createElement("div");
+            tag.className = "aff-tag";
+            tag.dataset.id = c.id;
+            tag.innerHTML = `<i>🩷 ${CHARACTERS[c.id]?.shortName || c.id}</i>${state.affinity[c.id]}%`;
+            wrap.appendChild(tag);
+          }
           charsLayer.appendChild(wrap);
         });
       }
@@ -4955,6 +5055,12 @@
       const node = STORY_NODES[nodeId];
       if (!node) return;
       state.flags = state.flags || {};
+      if (node.resume) {
+        const back = state.resumeTo || "w12_1";
+        state.resumeTo = null;
+        renderNode(back);
+        return;
+      }
       if (node.random) {
         state.usedEv = state.usedEv || [];
         const fresh = node.random.filter(x => !state.usedEv.includes(x));
@@ -4974,8 +5080,16 @@
       if (autoPlayTimer) clearTimeout(autoPlayTimer);
 
       state.currentNodeId = nodeId;
+      const prevWeekNum = weekNumOf(state.weekLabel);
       if (node.week) state.weekLabel = node.week;
+      {
+        const newWeekNum = weekNumOf(state.weekLabel);
+        if (node.week && newWeekNum && prevWeekNum && newWeekNum !== prevWeekNum && !document.getElementById("game-screen").classList.contains("hidden")) {
+          showWeekCard(newWeekNum, node.chapter || state.chapterTitle);
+        }
+      }
       if (node.chapter) state.chapterTitle = node.chapter;
+      trackProgress(nodeId, node);
       updateHUD();
 
       if (node.location) {
@@ -5031,7 +5145,14 @@
             e.stopPropagation();
             applyEffects(ch.effect);
             if (ch.flag) state.flags[ch.flag] = true;
-            renderNode(ch.next);
+            let dest = ch.next;
+            if (state.stamina <= 0 && STORY_NODES[dest] && !STORY_NODES[dest].isEndingTrigger && !String(state.currentNodeId).startsWith("collapse")) {
+              state.collapses = (state.collapses || 0) + 1;
+              state.resumeTo = dest;
+              dest = state.collapses === 1 ? "collapse_1" : "collapse2_1";
+              showToast("⚠ Thể lực cạn kiệt! Bạn đã gục xuống.", "warn");
+            }
+            renderNode(dest);
             saveGame(false); // lưu SAU khi chuyển cảnh, tránh tải lại bị cộng điểm 2 lần
           };
           choiceContainer.appendChild(btn);
@@ -5076,6 +5197,35 @@
       }
     }
 
+    let weekCardOn = false, weekCardTimer = null;
+    function weekNumOf(label) {
+      const m = /WEEK\s+(\d+)/i.exec(label || "");
+      return m ? parseInt(m[1], 10) : null;
+    }
+    function showWeekCard(num, chapter) {
+      let el = document.getElementById("week-card");
+      if (!el) { el = document.createElement("div"); el.id = "week-card"; document.body.appendChild(el); el.onclick = () => { if (weekCardOn && el.dataset.ready === "1") hideWeekCard(); }; }
+      const dots = Array.from({ length: 12 }, (_, i) => `<span class="${i + 1 < num ? "on" : i + 1 === num ? "cur" : ""}"></span>`).join("");
+      el.innerHTML = `<div class="wk-eyebrow">PROJECT: AURORA</div><div class="wk-num">TUẦN ${num}<small> / 12</small></div><div class="wk-title">${chapter || ""}</div><div class="wk-dots">${dots}</div><div class="wk-hint">Chạm để tiếp tục</div>`;
+      el.dataset.ready = "0";
+      weekCardOn = true;
+      clearTimeout(weekCardTimer);
+      requestAnimationFrame(() => el.classList.add("show"));
+      setTimeout(() => { el.dataset.ready = "1"; }, 500);
+      weekCardTimer = setTimeout(hideWeekCard, skipMode ? 900 : 2600);
+    }
+    function hideWeekCard() {
+      const el = document.getElementById("week-card");
+      clearTimeout(weekCardTimer);
+      if (el) el.classList.remove("show");
+      setTimeout(() => {
+        weekCardOn = false;
+        const node = STORY_NODES[state.currentNodeId];
+        if (skipMode) scheduleSkip();
+        else if (autoPlayEnabled && node && !node.choices && !node.isEndingTrigger && !isTyping) scheduleAutoPlay();
+      }, 450);
+    }
+
     function scheduleAutoPlay() {
       clearTimeout(autoPlayTimer);
       autoPlayTimer = setTimeout(() => {
@@ -5113,6 +5263,7 @@
         const busy = ["phone-modal", "profile-modal", "settings-modal", "log-modal"]
           .some(id => !document.getElementById(id).classList.contains("hidden"));
         if (busy) { scheduleSkip(); return; }
+        if (weekCardOn) { scheduleSkip(); return; }
         if (skipMode) handleDialogueClick();
       }, 130);
     }
@@ -5132,6 +5283,7 @@
     }
 
     function handleDialogueClick() {
+      if (weekCardOn) return;
       if (isTyping) {
         finishTyping();
         return;
@@ -5203,19 +5355,19 @@
 
       document.getElementById("ending-stats").innerHTML = `
         <div class="glass-card p-3 rounded-2xl">
-          <div class="text-[11px] font-bold text-[#7d5a63]">⚡ Stamina</div>
+          <div class="text-[11px] font-bold text-[#7d5a63]">⚡ Thể lực</div>
           <div class="text-lg font-extrabold text-emerald-600">${state.stamina}%</div>
         </div>
         <div class="glass-card p-3 rounded-2xl">
-          <div class="text-[11px] font-bold text-[#7d5a63]">🎵 Vocal</div>
+          <div class="text-[11px] font-bold text-[#7d5a63]">🎵 Giọng hát</div>
           <div class="text-lg font-extrabold text-sky-600">${state.vocal}/100</div>
         </div>
         <div class="glass-card p-3 rounded-2xl">
-          <div class="text-[11px] font-bold text-[#7d5a63]">👍 Popularity</div>
+          <div class="text-[11px] font-bold text-[#7d5a63]">👍 Độ nổi tiếng</div>
           <div class="text-lg font-extrabold text-amber-600">${state.popularity}/100</div>
         </div>
         <div class="glass-card p-3 rounded-2xl">
-          <div class="text-[11px] font-bold text-[#7d5a63]">🩷 Affinity</div>
+          <div class="text-[11px] font-bold text-[#7d5a63]">🩷 Thân thiết</div>
           <div class="text-lg font-extrabold text-[#e96a96]">${avgAff}%</div>
         </div>
       `;
@@ -5245,26 +5397,245 @@
         updateHUD();
         renderPhoneChat();
         renderPhoneSNS();
+        const open = PHONE_TABS.find(t => !document.getElementById("phone-" + t + "-view").classList.contains("hidden"));
+        if (open) switchPhoneTab(open);
       }
     }
 
+    /* =========================================================================
+       ĐIỆN THOẠI MỞ RỘNG: Thư viện ảnh • Nhật ký • Liên lạc
+       ========================================================================= */
+    const PHONE_TABS = ["chat", "sns", "gallery", "journal", "call"];
+    const ACTIVE_TAB_CLS = "py-2 rounded-2xl text-[10px] font-extrabold bg-[#e96a96] text-white transition flex flex-col items-center justify-center gap-0.5 cursor-pointer shadow-sm";
+    const IDLE_TAB_CLS = "py-2 rounded-2xl text-[10px] font-bold text-[#7d5a63] hover:text-[#d81b60] transition flex flex-col items-center justify-center gap-0.5 cursor-pointer";
+
     function switchPhoneTab(tab) {
-      const chatView = document.getElementById("phone-chat-view");
-      const snsView = document.getElementById("phone-sns-view");
-      const tabChat = document.getElementById("tab-chat");
-      const tabSns = document.getElementById("tab-sns");
-      if (tab === "chat") {
-        chatView.classList.remove("hidden");
-        snsView.classList.add("hidden");
-        tabChat.className = "py-2 rounded-2xl text-xs font-extrabold bg-[#e96a96] text-white transition flex items-center justify-center gap-1.5 cursor-pointer shadow-sm";
-        tabSns.className = "py-2 rounded-2xl text-xs font-bold text-[#7d5a63] hover:text-[#d81b60] transition flex items-center justify-center gap-1.5 cursor-pointer";
-      } else {
-        chatView.classList.add("hidden");
-        snsView.classList.remove("hidden");
-        tabSns.className = "py-2 rounded-2xl text-xs font-extrabold bg-[#e96a96] text-white transition flex items-center justify-center gap-1.5 cursor-pointer shadow-sm";
-        tabChat.className = "py-2 rounded-2xl text-xs font-bold text-[#7d5a63] hover:text-[#d81b60] transition flex items-center justify-center gap-1.5 cursor-pointer";
+      PHONE_TABS.forEach(t => {
+        const v = document.getElementById("phone-" + t + "-view");
+        const b = document.getElementById("tab-" + t);
+        if (v) v.classList.toggle("hidden", t !== tab);
+        if (b) b.className = t === tab ? ACTIVE_TAB_CLS : IDLE_TAB_CLS;
+      });
+      if (tab === "gallery") renderPhoneGallery();
+      if (tab === "journal") renderPhoneJournal();
+      if (tab === "call") renderPhoneCall();
+    }
+
+    const GALLERY_IDS = ["hayoon", "seoyeon", "yuna", "minji", "sohee", "jung", "daeho", "baek", "dohyun", "balee", "rival", "gaeul", "yeonseo", "txt", "cortis", "lngshot"];
+    const MEMORIES = {
+      d2_1: ["Đêm đầu ở ký túc xá", "Năm người chung một phòng, tiếng thì thầm trước khi ngủ."],
+      bl1_1: ["Bữa cơm của bà Lee", "Nồi canh kimchi nóng và lời hứa không ai được bỏ bữa."],
+      dd1_1: ["Buổi vũ đạo đầu tiên", "Thầy Do-hyun: làm lại đến khi đúng."],
+      m1_1: ["Đánh giá tháng đầu tiên", "Lần đầu hát trước ban giám khảo, và gặp Ye-rin của LUMEN."],
+      b1_1: ["Bài học hát bằng hơi", "Cô Soo-ah chỉ ra cách hát đến từ bụng, không phải cổ họng."],
+      c_1: ["Chọn concept debut", "Ba bản demo, một lá phiếu của cả nhóm."],
+      ge1_1: ["Góc cầu thang", "So-hee gặp lại người bạn cũ ở LUMEN."],
+      mv_1: ["Ngày quay MV", "Gió lạnh, ánh đèn và một đêm dài ở phim trường."],
+      p_yuna1: ["Cảnh riêng với Yu-na", "Những bước chân của hai người bằng tuổi nhau."],
+      p2_yuna1: ["Lời bài hát bí mật", "Tờ giấy nhàu của Yu-na."],
+      p_seo1: ["Cảnh riêng với chị Seo-yeon", "Gánh nặng của người làm trưởng nhóm."],
+      p2_seo1: ["Cuốn sổ cũ của chị Seo-yeon", "Dự án bị hủy ba năm trước."],
+      p_min1: ["Cảnh riêng với Min-ji", "Em gái luôn giấu cảm xúc."],
+      p2_min1: ["Hạn một năm của Min-ji", "Đêm tập khuya giữa phòng vắng."],
+      p_so1: ["Cảnh riêng với So-hee", "Em út dũng cảm bước ra phía trước."],
+      p2_so1: ["Bức thư gửi AURORA năm sau", "Cuốn sổ dán đầy ngôi sao của So-hee."],
+      m2_1: ["Đánh giá tháng thứ hai", "Ye-rin nói thật lòng với AURORA."],
+      b2_1: ["Điều cô Soo-ah chưa từng kể", "Năm cô hai mươi sáu tuổi."],
+      dd2_1: ["Cách ngã an toàn", "Thầy Do-hyun từng gãy cổ chân."],
+      bl2_1: ["Thuốc dân gian của bà Lee", "Lá ngải chườm cổ chân và tách trà nóng."],
+      ev_voice1: ["Mất giọng", "Những ngày không được hát."],
+      ev_ankle1: ["Chấn thương cổ chân", "Một cú trượt chân trong buổi tập."],
+      ev_center1: ["Cuộc đua vị trí Center", "Ba cách để chọn một người đứng giữa."],
+      ev_fight1: ["Điểm gãy của cả nhóm", "Yu-na và Seo-yeon cãi nhau."],
+      lv_1: ["Buổi live đầu tiên", "Năm chiếc ghế trước ống kính."],
+      ys1_1: ["Bức vẽ của Yeon-seo", "Cô bé mười tuổi mang tranh đến tận nơi."],
+      k_1: ["Cuộc gọi về nhà", "Lời của mẹ trong hành lang ký túc xá."],
+      k_night1: ["Đêm cuối trên sân thượng", "Năm bàn tay chồng lên nhau."],
+      dd3_1: ["Buổi tổng duyệt", "Lần đầu thầy không sửa nhịp nào."],
+      bl3_1: ["Bữa tối cuối cùng", "Bà Lee nấu năm món cho ngày quan trọng."],
+      w12_share: ["Lời hứa cuối cùng", "Ngồi cạnh ai trước giờ công bố kết quả."]
+    };
+    const FLAG_TEXT = {
+      bond_yuna: "🩷 Đã thân với Yu-na", bond_seoyeon: "🩷 Đã thân với chị Seo-yeon", bond_minji: "🩷 Đã thân với Min-ji", bond_sohee: "🩷 Đã thân với So-hee",
+      bond2_yuna: "💌 Biết bí mật của Yu-na", bond2_seoyeon: "💌 Biết quá khứ của chị Seo-yeon", bond2_minji: "💌 Biết nỗi lo của Min-ji", bond2_sohee: "💌 Được So-hee tin tưởng",
+      concept_pure: "🎼 Concept: Pastel Dawn", concept_crush: "🎼 Concept: Crush", concept_dark: "🎼 Concept: Midnight Bloom",
+      mentor: "🎤 Được cô Soo-ah tin tưởng", friend_gaeul: "🤝 Bạn của Ga-eul (LUMEN)", yeonseo: "🖼 Nhận bức vẽ của bé Yeon-seo"
+    };
+
+    function currentWeekNumber() {
+      const m = /WEEK\s+(\d+)/i.exec(state.weekLabel || "");
+      return m ? parseInt(m[1], 10) : 1;
+    }
+
+    function trackProgress(nodeId, node) {
+      state.seen = state.seen || {};
+      (node.chars || []).forEach(c => { if (c && c.id) state.seen[c.id] = true; });
+      state.memories = state.memories || {};
+      if (MEMORIES[nodeId] && !state.memories[nodeId]) state.memories[nodeId] = state.weekLabel;
+      state.journal = state.journal || [];
+      if (node.chapter) {
+        const last = state.journal[state.journal.length - 1];
+        if (!last || last.chapter !== node.chapter) state.journal.push({ week: state.weekLabel, chapter: node.chapter });
       }
     }
+
+    function renderPhoneGallery() {
+      const box = document.getElementById("phone-gallery-view");
+      state.seen = state.seen || {};
+      state.memories = state.memories || {};
+      const group = ["hayoon", "seoyeon", "yuna", "minji", "sohee"];
+      const items = GALLERY_IDS.map(id => {
+        const open = state.seen[id] || group.includes(id);
+        const c = CHARACTERS[id];
+        const src = SPRITE_CACHE[id];
+        const face = open && src
+          ? `<img src="${src}" alt="">`
+          : `<div class="w-full h-full flex items-center justify-center text-2xl ${open ? "text-pink-300" : "text-pink-200"}">${open ? "👤" : "❔"}</div>`;
+        return `<button ${open ? `onclick="openGalleryDetail('${id}')"` : "disabled"} class="rounded-2xl overflow-hidden bg-white border border-pink-100 shadow-sm text-left ${open ? "cursor-pointer hover:border-pink-300" : "opacity-60"}">
+          <div class="ph-thumb">${face}</div>
+          <div class="px-1.5 py-1 text-[10px] font-extrabold text-[#4a353b] truncate">${open ? (c?.shortName || id) : "???"}</div></button>`;
+      }).join("");
+      const mem = Object.keys(MEMORIES).filter(k => STORY_NODES[k]);
+      const got = mem.filter(k => state.memories[k]);
+      const memHtml = got.map(k => `<div class="p-2.5 rounded-xl bg-white border border-pink-100">
+          <div class="text-[10px] font-extrabold text-[#e96a96]">${state.memories[k]}</div>
+          <div class="text-xs font-extrabold text-[#4a353b]">${MEMORIES[k][0]}</div>
+          <div class="text-[11px] text-[#7d5a63]">${MEMORIES[k][1]}</div></div>`).join("");
+      box.innerHTML = `
+        <div id="gallery-detail" class="hidden"></div>
+        <div id="gallery-main">
+          <div class="text-[10px] font-extrabold text-[#e96a96] uppercase tracking-wider mb-1.5">🖼 Nhân vật đã gặp (${GALLERY_IDS.filter(i => state.seen[i] || group.includes(i)).length}/${GALLERY_IDS.length})</div>
+          <div class="ph-grid4">${items}</div>
+          <div class="text-[10px] font-extrabold text-[#e96a96] uppercase tracking-wider mt-3 mb-1.5">📸 Khoảnh khắc đã mở (${got.length}/${mem.length})</div>
+          <div class="space-y-1.5">${memHtml || '<div class="text-[11px] text-[#9e7b84] text-center py-3">Chưa có khoảnh khắc nào. Hãy tiếp tục câu chuyện.</div>'}</div>
+        </div>`;
+    }
+
+    function openGalleryDetail(id) {
+      const c = CHARACTERS[id]; const src = SPRITE_CACHE[id];
+      const aff = state.affinity[id];
+      document.getElementById("gallery-main").classList.add("hidden");
+      const d = document.getElementById("gallery-detail");
+      d.classList.remove("hidden");
+      d.innerHTML = `
+        <button onclick="renderPhoneGallery()" class="mb-2 px-3 py-1 rounded-full bg-[#fff0f5] border border-pink-200 text-[11px] font-extrabold text-[#d81b60] cursor-pointer">← Quay lại</button>
+        <div class="rounded-2xl bg-white border border-pink-100 overflow-hidden">
+          ${src ? `<div class="ph-detail"><img src="${src}" alt=""></div>` : ""}
+          <div class="p-3 space-y-1">
+            <div class="text-sm font-extrabold text-[#4a353b]">${c?.name || id}</div>
+            <div class="text-[11px] font-bold text-[#e96a96]">${c?.role || ""}${c?.age ? " • " + c.age + " tuổi" : ""}</div>
+            <p class="text-[11px] text-[#7d5a63] leading-relaxed">${c?.bio || ""}</p>
+            ${aff !== undefined ? `<div class="text-[11px] font-bold text-[#d81b60]">🩷 Hảo cảm: ${aff}%</div>` : ""}
+          </div>
+        </div>`;
+    }
+
+    function renderPhoneJournal() {
+      const box = document.getElementById("phone-journal-view");
+      const wk = Math.min(12, currentWeekNumber());
+      const flags = Object.keys(FLAG_TEXT).filter(k => state.flags && state.flags[k]);
+      const journal = (state.journal || []).slice().reverse();
+      const bars = ["seoyeon", "yuna", "minji", "sohee"].map(id =>
+        `<div class="flex items-center gap-2 text-[11px] font-bold text-[#4a353b]"><span class="w-16">${CHARACTERS[id].shortName}</span>
+          <div class="flex-1 h-2 rounded-full bg-pink-100 overflow-hidden"><div style="height:100%;background:#e96a96;width:${state.affinity[id]}%"></div></div>
+          <span class="w-8 text-right text-[#d81b60]">${state.affinity[id]}%</span></div>`).join("");
+      box.innerHTML = `
+        <div class="p-3 rounded-2xl bg-white border border-pink-100 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] font-extrabold text-[#4a353b]"><span>📅 Tuần ${wk} / 12</span><span class="text-[#e96a96]">${state.chapterTitle || ""}</span></div>
+          <div class="h-2 rounded-full bg-pink-100 overflow-hidden"><div style="height:100%;background:linear-gradient(90deg,#f9a8c9,#e96a96);width:${Math.round(wk / 12 * 100)}%"></div></div>
+          <div class="ph-grid3 pt-1 text-center text-[10px] font-extrabold">
+            <div class="rounded-lg bg-[#fff0f5] py-1">⚡ ${state.stamina}%</div><div class="rounded-lg bg-[#fff0f5] py-1">🎵 ${state.vocal}</div><div class="rounded-lg bg-[#fff0f5] py-1">👍 ${state.popularity}</div>
+          </div>
+        </div>
+        <div class="p-3 rounded-2xl bg-white border border-pink-100 space-y-1.5">${bars}</div>
+        ${flags.length ? `<div class="p-3 rounded-2xl bg-white border border-pink-100"><div class="text-[10px] font-extrabold text-[#e96a96] uppercase tracking-wider mb-1">✨ Điều bạn đã làm</div><div class="space-y-1">${flags.map(k => `<div class="text-[11px] font-bold text-[#4a353b]">${FLAG_TEXT[k]}</div>`).join("")}</div></div>` : ""}
+        ${state.collapses ? `<div class="text-[11px] text-center font-bold text-rose-600">⚠ Số lần gục ngã vì kiệt sức: ${state.collapses}</div>` : ""}
+        <div class="p-3 rounded-2xl bg-white border border-pink-100"><div class="text-[10px] font-extrabold text-[#e96a96] uppercase tracking-wider mb-1.5">📓 Nhật ký hành trình</div>
+          <div class="space-y-1.5">${journal.map(j => `<div class="pl-2.5 border-l-2 border-pink-300"><div class="text-[10px] text-[#9e7b84] font-bold">${j.week}</div><div class="text-[11px] font-extrabold text-[#4a353b]">${j.chapter}</div></div>`).join("") || '<div class="text-[11px] text-[#9e7b84]">Chưa có mục nào.</div>'}</div>
+        </div>`;
+    }
+
+    /* ---- Liên lạc: gọi điện / nhắn tin, tối đa 2 lần mỗi tuần ---- */
+    const CONTACT_LINES = {
+      seoyeon: {
+        low: ["Ha-yoon à, chị đang xếp lại lịch tuần sau. Em ăn uống đủ bữa chưa? Chị chỉ hỏi vậy thôi.", "Chị vừa xem lại video tập của em. Có chỗ chưa đều, mai chị chỉ cho. Giờ thì đi nghỉ đi.", "Cảm ơn em đã nhắn. Cả nhóm cần em, nhớ giữ sức nhé."],
+        high: ["Em gọi đúng lúc chị đang nghĩ đến chuyện của cả nhóm. Nói chuyện với em, chị thấy nhẹ hơn nhiều.", "Này, hôm nay chị không muốn nói chuyện công việc đâu. Em kể chị nghe một chuyện vui đi."]
+      },
+      yuna: {
+        low: ["Ê Ha-yoon! Tớ đang xem lại clip nhảy hôm qua. Cậu thấy tớ có lệch nhịp không? Nói thật nhé!", "Cậu nhắn đúng lúc quá, tớ đang đói mà không dám ăn khuya đây. Cứu tớ với!", "Hôm nay tớ thuộc được hết đoạn mới rồi đó. Khen tớ đi!"],
+        high: ["Tớ nghĩ cậu là người tớ muốn gọi đầu tiên mỗi khi vui lẫn buồn, cậu biết không?", "Hứa với tớ nhé, dù chuyện gì xảy ra thì tụi mình vẫn đứng cạnh nhau trên sân khấu."]
+      },
+      minji: {
+        low: ["Dạ chị Ha-yoon ạ? Em đang tập lại đoạn chuyển động của chị Seo-yeon. Chị có cần em giúp gì không ạ?", "Em vừa ôn từ vựng tiếng Anh xong. Chị nhắn em, em vui lắm ạ.", "Dạ, em vẫn ổn ạ. Chị cũng nhớ nghỉ ngơi nhé."],
+        high: ["Chị ơi, nói chuyện với chị là lúc em thấy mình không phải gánh một mình. Em cảm ơn chị nhiều.", "Em kể chị nghe một bí mật nhỏ nhé: em đã bắt đầu thích đứng giữa sân khấu rồi ạ."]
+      },
+      sohee: {
+        low: ["Chị Ha-yoon ơi! Em đang tập nốt cao chị dạy hôm qua, em hát được rồi ạ!", "Dạ em đang ăn bánh quy anh Dae-ho cho. Em để dành phần chị nhé!", "Em đang tập bài hát một mình, hơi run, nhưng nghe giọng chị là em hết sợ ạ."],
+        high: ["Chị ơi, em nhớ chị rồi ạ, dù tụi mình ở cùng một phòng. Em kỳ lạ quá nhỉ?", "Em muốn hát cho chị nghe một đoạn, chị đừng cười em nhé! (Em ấy hát nhỏ xíu, nhưng nghe rất thật.)"]
+      },
+      balee: {
+        low: ["Bà Lee đây. Đứa nào cũng phải ăn cơm đủ bữa nhé. Con còn đang thức à? Đi ngủ sớm đi, bà để cơm trong nồi cho.", "Con ơi, bà nấu canh gừng, con về uống cho ấm cổ họng nhé."],
+        high: []
+      },
+      daeho: {
+        low: ["Ha-yoon à, anh Dae-ho đây! Anh vừa nghe tin: lượng người xem clip hậu trường của nhóm tăng rồi đó!", "Anh đang xin giám đốc dời lịch họp cho các em được ngủ thêm một tiếng. Em cứ yên tâm!"],
+        high: []
+      }
+    };
+    const CONTACT_LIST = [
+      { id: "seoyeon", label: "Chị Seo-yeon", icon: "👑" }, { id: "yuna", label: "Yu-na", icon: "🎧" },
+      { id: "minji", label: "Em Min-ji", icon: "🖤" }, { id: "sohee", label: "Em So-hee", icon: "🎀" },
+      { id: "balee", label: "Bà Lee", icon: "🍲" }, { id: "daeho", label: "Anh Dae-ho", icon: "🧑‍💼" }
+    ];
+    const CONTACT_MAX = 2;
+
+    function contactsLeft() {
+      state.contactLog = state.contactLog || {};
+      return CONTACT_MAX - (state.contactLog["w" + currentWeekNumber()] || 0);
+    }
+
+    function renderPhoneCall(result) {
+      const box = document.getElementById("phone-call-view");
+      state.seen = state.seen || {};
+      const left = contactsLeft();
+      const rows = CONTACT_LIST.filter(c => !["balee", "daeho"].includes(c.id) || state.seen[c.id]).map(c => `
+        <div class="p-2.5 rounded-2xl bg-white border border-pink-100 flex items-center justify-between gap-2">
+          <div class="text-xs font-extrabold text-[#4a353b]">${c.icon} ${c.label}</div>
+          <div class="flex gap-1.5">
+            <button ${left > 0 ? `onclick="contactPerson('${c.id}','call')"` : "disabled"} class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${left > 0 ? "bg-[#e96a96] text-white cursor-pointer" : "bg-pink-100 text-pink-300"}">📞 Gọi</button>
+            <button ${left > 0 ? `onclick="contactPerson('${c.id}','msg')"` : "disabled"} class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${left > 0 ? "bg-[#fff0f5] border border-pink-300 text-[#d81b60] cursor-pointer" : "bg-pink-50 text-pink-300"}">💬 Nhắn</button>
+          </div>
+        </div>`).join("");
+      box.innerHTML = `
+        <div class="p-3 rounded-2xl bg-gradient-to-r from-[#fff0f5] to-[#fdf2ec] border border-pink-200">
+          <div class="text-[10px] font-extrabold text-[#e96a96] uppercase tracking-wider">📞 Liên lạc tuần ${Math.min(12, currentWeekNumber())}</div>
+          <div class="text-xs font-extrabold text-[#4a353b] mt-0.5">Còn ${left} lượt trong tuần này</div>
+          <div class="text-[10px] text-[#7d5a63] mt-0.5">Gọi điện: hảo cảm tăng nhiều hơn, tốn thể lực. Nhắn tin: nhẹ nhàng hơn.</div>
+        </div>
+        ${result ? `<div class="p-3 rounded-2xl bg-white border-2 border-pink-300 text-[11px] text-[#4a353b] leading-relaxed"><div class="font-extrabold text-[#d81b60] mb-0.5">${result.who}</div>${result.text}</div>` : ""}
+        <div class="space-y-1.5">${rows}</div>`;
+    }
+
+    function contactPerson(id, mode) {
+      if (contactsLeft() <= 0) { showToast("📵 Hết lượt liên lạc tuần này.", "warn"); return; }
+      const bank = CONTACT_LINES[id];
+      const tier = (state.affinity[id] !== undefined && state.affinity[id] >= 70 && bank.high.length) ? bank.high : bank.low;
+      const text = tier[Math.floor(Math.random() * tier.length)];
+      const call = mode === "call";
+      let effect;
+      if (id === "balee") effect = { stamina: call ? 8 : 4 };
+      else if (id === "daeho") effect = { popularity: call ? 2 : 1, stamina: call ? -1 : 0 };
+      else effect = { stamina: call ? -3 : -1, affinity: { [id]: call ? 4 : 2 } };
+      state.contactLog["w" + currentWeekNumber()] = (state.contactLog["w" + currentWeekNumber()] || 0) + 1;
+      if (state.chatHistory["dm_" + id] !== undefined) {
+        if (!state.unlockedThreads.includes("dm_" + id)) state.unlockedThreads.push("dm_" + id);
+        state.chatHistory["dm_" + id].push({ sender: CHARACTERS[id].shortName, text, time: call ? "Cuộc gọi" : "Vừa xong" });
+      }
+      applyEffects(effect);
+      if (!document.getElementById("game-screen").classList.contains("hidden")) saveGame(false);
+      renderPhoneCall({ who: (call ? "📞 " : "💬 ") + CONTACT_LIST.find(c => c.id === id).label, text });
+    }
+
 
     function renderPhoneChat() {
       const threads = document.getElementById("chat-threads");
@@ -5335,9 +5706,91 @@
       }
     }
 
+    /* =========================================================================
+       ĐĂNG BÀI LÊN WEVERSE: mỗi tuần một bài, fan phản ứng theo độ nổi tiếng
+       ========================================================================= */
+    const POST_TYPES = {
+      behind: { icon: "📷", label: "Ảnh hậu trường phòng tập", effect: { popularity: 3, stamina: -1 }, title: "Một ngày ở phòng tập", body: "Mồ hôi, nhạc và năm đứa mệt rã rời, nhưng vẫn vui. #AURORA #hậu_trường" },
+      cover: { icon: "🎤", label: "Clip hát một đoạn ngắn", effect: { popularity: 4, stamina: -3 }, title: "Hát một đoạn cho mọi người nghe", body: "Giọng chưa hoàn hảo nhưng mình muốn gửi tới mọi người. #AURORA #LeeHaYoon" },
+      thanks: { icon: "💌", label: "Lời cảm ơn gửi fan", effect: { popularity: 2, stamina: 1 }, title: "Gửi những người đã chờ", body: "Cảm ơn vì đã ở lại từ những ngày đầu, khi chúng mình còn chưa có gì cả." },
+      member: { icon: "📸", label: "Ảnh chụp cùng một thành viên", effect: { popularity: 3, stamina: -1 }, title: "Chụp cùng nhau", body: "" }
+    };
+    const FAN_LOW = ["Cố lên trainee nhé!", "Mình mới biết nhóm này, nhìn dễ thương quá 🥺", "Theo dõi từ hôm nay luôn!", "Chờ ngày AURORA debut nè."];
+    const FAN_MID = ["Ha-yoon nhìn ngày càng tự tin hơn!", "Chờ ngày debut lắm rồi 💖", "Nhóm này đồng đều ghê, mình nghĩ sẽ thành công.", "Mỗi lần xem là lại thêm yêu AURORA."];
+    const FAN_HIGH = ["Đây là nhóm tôi sẽ bỏ phiếu mỗi ngày!", "AURORA debut đi, tụi mình đợi hoài rồi!", "Trend của hôm nay luôn rồi 🔥", "Nhìn thôi cũng biết là tân binh của năm."];
+    const FAN_BY_TYPE = {
+      behind: ["Nhìn phòng tập mà thương mấy bạn quá.", "Chăm chỉ ghê, nhớ nghỉ ngơi nhé!"],
+      cover: ["Nốt cao đoạn cuối làm mình nổi da gà.", "Giọng hát nghe có cảm xúc thật."],
+      cover_weak: ["Hơi run nhưng mình thấy rất chân thành.", "Cố lên nha, mỗi lần hát lại tiến bộ."],
+      thanks: ["Đọc mà cảm động luôn 😭", "Cảm ơn bạn vì đã nói lời cảm ơn trước!"],
+      member: ["Hai bạn ngồi cạnh nhau đáng yêu ghê!", "Thấy tình cảm của cả nhóm rồi nè."]
+    };
+
+    function pickN(arr, n) {
+      const a = arr.slice(), out = [];
+      while (out.length < n && a.length) out.push(a.splice(Math.floor(Math.random() * a.length), 1)[0]);
+      return out;
+    }
+    function postedThisWeek() {
+      state.postLog = state.postLog || {};
+      return !!state.postLog["w" + currentWeekNumber()];
+    }
+
+    function makePost(type, memberId) {
+      const T = POST_TYPES[type];
+      const pop = state.popularity;
+      const tier = pop >= 65 ? FAN_HIGH : pop >= 40 ? FAN_MID : FAN_LOW;
+      const weak = type === "cover" && state.vocal < 50;
+      const effect = JSON.parse(JSON.stringify(T.effect));
+      if (type === "cover") effect.popularity = weak ? 1 : (state.vocal >= 65 ? 6 : 4);
+      if (type === "member" && memberId) { effect.affinity = { [memberId]: 3 }; }
+      let title = T.title, body = T.body;
+      let typeComments = FAN_BY_TYPE[weak ? "cover_weak" : type];
+      if (type === "member" && memberId) {
+        const nm = CHARACTERS[memberId].shortName;
+        body = `Hôm nay chụp cùng ${nm}. Cả nhóm cười không ngớt. #AURORA #${nm.replace(/[^A-Za-z]/g, "")}`;
+        typeComments = typeComments.concat([`${nm} với Ha-yoon đáng yêu quá!`]);
+      }
+      const comments = pickN(tier, 2).concat(pickN(typeComments, 1));
+      if (pop >= 60 && Math.random() < 0.2) comments.push("(1 bình luận tiêu cực đã được ẩn tự động)");
+      const likes = Math.round((pop * 37 + 120) * (0.8 + Math.random() * 0.5) * (type === "cover" ? 1.25 : 1));
+      return { post: { platform: "Weverse • Ha-yoon đăng", time: "Tuần " + Math.min(12, currentWeekNumber()), title, body, comments, likes: likes.toLocaleString("vi-VN") }, effect };
+    }
+
+    let snsComposerOpen = false, snsMemberPick = false;
+    function openComposer() { snsComposerOpen = !snsComposerOpen; snsMemberPick = false; renderPhoneSNS(); }
+    function chooseMemberPost() { snsMemberPick = true; renderPhoneSNS(); }
+    function publishPost(type, memberId) {
+      if (postedThisWeek()) { showToast("📝 Tuần này bạn đã đăng bài rồi.", "warn"); return; }
+      const r = makePost(type, memberId);
+      state.snsPosts.unshift(r.post);
+      state.postLog["w" + currentWeekNumber()] = true;
+      snsComposerOpen = false; snsMemberPick = false;
+      applyEffects(r.effect);
+      if (!document.getElementById("game-screen").classList.contains("hidden")) saveGame(false);
+      renderPhoneSNS();
+      document.getElementById("phone-sns-view").scrollTop = 0;
+    }
+    function composerHtml() {
+      if (postedThisWeek()) return `<div class="p-3 rounded-2xl bg-white border border-pink-200 text-[11px] font-bold text-[#7d5a63] text-center">✅ Bạn đã đăng bài trong tuần ${Math.min(12, currentWeekNumber())}. Tuần sau đăng tiếp nhé!</div>`;
+      const head = `<button onclick="openComposer()" class="w-full py-2.5 rounded-2xl bg-[#e96a96] text-white text-xs font-extrabold cursor-pointer shadow-sm">✍ ${snsComposerOpen ? "Đóng khung đăng bài" : "Đăng bài lên Weverse (1 bài / tuần)"}</button>`;
+      if (!snsComposerOpen) return head;
+      let body;
+      if (snsMemberPick) {
+        body = ["seoyeon", "yuna", "minji", "sohee"].map(id => `<button onclick="publishPost('member','${id}')" class="w-full text-left px-3 py-2 rounded-xl bg-[#fff0f5] hover:bg-pink-100 border border-pink-200 text-[11px] font-bold text-[#ad1457] cursor-pointer">📸 Chụp cùng ${CHARACTERS[id].shortName} (+3 Độ nổi tiếng, +3 thân thiết)</button>`).join("");
+      } else {
+        body = ["behind", "cover", "thanks"].map(k => {
+          const T = POST_TYPES[k];
+          const eff = k === "cover" ? "Độ nổi tiếng tăng theo giọng hát, -3 Thể lực" : k === "behind" ? "+3 Độ nổi tiếng, -1 Thể lực" : "+2 Độ nổi tiếng, +1 Thể lực";
+          return `<button onclick="publishPost('${k}')" class="w-full text-left px-3 py-2 rounded-xl bg-[#fff0f5] hover:bg-pink-100 border border-pink-200 text-[11px] font-bold text-[#ad1457] cursor-pointer">${T.icon} ${T.label} (${eff})</button>`;
+        }).join("") + `<button onclick="chooseMemberPost()" class="w-full text-left px-3 py-2 rounded-xl bg-[#fff0f5] hover:bg-pink-100 border border-pink-200 text-[11px] font-bold text-[#ad1457] cursor-pointer">📸 Ảnh chụp cùng một thành viên (chọn người)</button>`;
+      }
+      return head + `<div class="space-y-1.5 mt-2">${body}</div>`;
+    }
+
     function renderPhoneSNS() {
       const feed = document.getElementById("sns-feed-list");
-      feed.innerHTML = state.snsPosts
+      feed.innerHTML = `<div>${composerHtml()}</div>` + state.snsPosts
         .map(
           post => `
         <div class="p-3.5 rounded-2xl bg-white border border-pink-100 shadow-sm space-y-2">
@@ -5395,7 +5848,7 @@
               : isGroupMember
               ? `<div>
                   <div class="flex justify-between text-[10px] font-bold text-[#7d5a63] mb-1">
-                    <span>🩷 Độ hảo cảm (Affinity)</span>
+                    <span>🩷 Độ thân thiết</span>
                     <span class="text-[#e96a96]">${aff}%</span>
                   </div>
                   <div class="w-full h-1.5 bg-pink-100 rounded-full overflow-hidden">
